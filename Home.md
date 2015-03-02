@@ -2,4 +2,4 @@
 
 ## Contents
 
-* [Quick start](Quick-start)
+* [Quickstart](Quickstart)
