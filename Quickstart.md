@@ -26,7 +26,13 @@ For now, let's ignore `@context` and `@type` as just boilerplate. The rest are a
 * `hasTarget`: the thing that is annotated.
 * `hasBody`: the information that the target is annotated with.
 
-Note that the values of each of `@id`, `hasTarget` and `hasBody` are HTTP URIs that you can look up to get useful information. This is key to what "linked" means in "[linked data](http://www.w3.org/DesignIssues/LinkedData.html)".
+Note that the values of each of `@id`, `hasTarget` and `hasBody` are HTTP URIs that you can look up to get useful information:
+
+* <http://weaver.nlplab.org:5000/annotations/d14a982d45>: the annotation itself
+* <http://weaver.nlplab.org:5000/documents/11532192.txt#char=39815,39818>: the annotated text span
+* <http://purl.obolibrary.org/obo/GO_0005694>: the class assigned to the span
+
+This systematic use of HTTP URIs is central to what "linked" means in "[linked data](http://www.w3.org/DesignIssues/LinkedData.html)".
 
 ## Set of annotations
 
