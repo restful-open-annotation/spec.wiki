@@ -1,5 +1,5 @@
-# RESTful Open Annotation specification wiki
+# RESTful Open Annotation specification
 
 ## Contents
 
-TODO
+* <Quick-start>
