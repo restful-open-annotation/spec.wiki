@@ -14,7 +14,7 @@ This will give you a response like the following:
 {
   "@context": "http://www.w3.org/ns/oa-context-20130208.json",
   "@type": "oa:Annotation",
-  "@id": "http://127.0.0.1:5000/annotations/d14a982d45",
+  "@id": "http://weaver.nlplab.org:5000/annotations/d14a982d45",
   "hasTarget": "http://weaver.nlplab.org:5000/documents/11532192.txt#char=39815,39818"
   "hasBody": "http://purl.obolibrary.org/obo/GO_0005694",
 }
