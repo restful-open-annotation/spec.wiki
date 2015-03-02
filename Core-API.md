@@ -33,4 +33,39 @@ The core API defines a single collection resource, `annotations`. This collectio
 
 (TODO: consider defining PATCH)
 
-Not all HTTP method / resource combinations are valid: for example, the API does not define DELETE for the entire collection of annotations.
+Not all HTTP method / resource combinations are valid: for example, the API does not define DELETE for the entire collection of annotations. Services should respond to the combinations marked *N/A* with the `405 Method Not Allowed` [HTTP status](http://en.wikipedia.org/wiki/List_of_HTTP_status_codes).
+
+The valid method / resource combinations are defined in detail in the following:
+
+## GET annotation
+
+TODO
+
+## PUT annotation
+
+TODO
+
+## DELETE annotation
+
+TODO
+
+## GET collection
+
+TODO
+
+## POST collection
+
+TODO
+
+# Content negotiation
+
+All conformant implementations must support [JSON-LD](http://json-ld.org) with the [MIME type](http://en.wikipedia.org/wiki/MIME) `application/ld+json`. RESTful Open Annotation stores may also support other formats through standard [content negotiation](http://en.wikipedia.org/wiki/Content_negotiation). Namely, if the client specifies preference for one of the following in an `Accept` header, the store may respond with:
+
+* `text/html`: human-readable representation
+* `application/rdf+xml`: [RDF/XML](http://www.w3.org/TR/REC-rdf-syntax/) serialization
+* `application/n-triples`: [N-triples](http://www.w3.org/TR/n-triples/) serialization (TODO: quads?)
+* (TODO more)
+
+(Conversion from JSON-LD to other RDF serializations is supported by the many libraries available e.g. from <http://json-ld.org/>)
+
+(TODO PUT/POST w/Content-Type other than application/ld+json)
