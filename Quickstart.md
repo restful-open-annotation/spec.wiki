@@ -33,6 +33,17 @@ Note that the values of each of `@id`, `hasTarget` and `hasBody` are HTTP URIs t
 
 This systematic use of HTTP URIs is central to what "linked" means in "[linked data](http://www.w3.org/DesignIssues/LinkedData.html)".
 
+(TODO: the example response above could equivalently be
+```
+{
+  "@id": "/annotations/d14a982d45",
+  "hasTarget": "/documents/11532192.txt#char=39815,39818"
+  "hasBody": "http://purl.obolibrary.org/obo/GO_0005694",
+  ...
+}
+```
+given that the request has `http://weaver.nlplab.org:5000/annotations/` as its [base URI](http://tools.ietf.org/html/rfc3986#section-5.1) and JSON-LD allows [relative URIs](http://www.w3.org/TR/json-ld/#base-iri) wrt the base. Would this be a better choice?)
+
 ## Set of annotations
 
 To fetch all annotations from a collection with a known address, try
