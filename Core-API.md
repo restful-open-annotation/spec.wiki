@@ -1,4 +1,4 @@
-This page briefly summarizes the core API for annotation interchange.
+This page briefly summarizes the core RESTful Open Annoatation API.
 
 The core API defines a single collection resource, `annotations`. This collection and the individual annotation resources it contains can be manipulated using standard [HTTP methods](http://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol#Request_methods) as follows:
 
@@ -35,23 +35,126 @@ The core API defines a single collection resource, `annotations`. This collectio
 
 Not all HTTP method / resource combinations are valid: for example, the API does not define DELETE for the entire collection of annotations. Services should respond to the combinations marked *N/A* with the `405 Method Not Allowed` [HTTP status](http://en.wikipedia.org/wiki/List_of_HTTP_status_codes).
 
-The valid method / resource combinations are defined in detail in the following:
+The method / resource combinations are specified in detail below.
 
 ## GET annotation
 
-TODO
+Retrieve representation of single annotation ([oa:Annotation](http://www.w3.org/ns/oa#Annotation)).
+
+Response: `200 OK` and annotation in JSON-LD.
+
+On error: `404 Not Found` if the annotation does not exist. `410 Gone` may be returned for deleted resources.
+
+Example:
+
+```
+curl -i http://example.org/annotations/123
+```
+
+```
+HTTP/1.0 200 OK
+Content-Type: application/ld+json
+
+{
+  "@context": "http://www.w3.org/ns/oa.jsonld",
+  "@type": "oa:Annotation",
+  "@id": "/annotations/123",
+  "target": "/documents/456.txt#char=42,48"
+  "body": "Person",
+}
+```
+
+(TODO: `@context` is OA, but keys are Web Annotation WG)
 
 ## PUT annotation
 
-TODO
+Update single annotation, or create it if it does not exist.
+
+Response: `200 OK` and representation of the updated or created annotation in JSON-LD. Note that the store may modify the submitted representation, e.g. by filling in "@id" or "annotatedAt".
+
+On error: TODO
+
+Example:
+
+```
+curl -X POST -i -H 'Content-Type: application/json' -d '
+{
+  "@context": "http://www.w3.org/ns/oa.jsonld",
+  "@type": "oa:Annotation",
+  "target": "/documents/456.txt#char=42,48"
+  "body": "Person",
+}
+' http://example.org/annotations/789
+```
+
+```
+HTTP/1.0 200 OK
+Content-Type: application/ld+json
+
+{
+  "@context": "http://www.w3.org/ns/oa.jsonld",
+  "@type": "oa:Annotation",
+  "@id": "/annotations/789",
+  "annotatedAt": "2015-03-03T19:16:32+09:00",
+  "annotatedBy": "/users/smp",
+  "target": "/documents/456.txt#char=42,48"
+  "body": "Person",
+}
+```
 
 ## DELETE annotation
 
-TODO
+Permanently remove single annotation.
+
+Response: `204 No Content`
+
+On error: TODO
+
+Example:
+
+```
+curl -X DELETE http://example.org/annotations/123
+```
+
+```
+HTTP/1.0 204 No Content
+```
 
 ## GET collection
 
-TODO
+Retrieve representation of annotation collection and all annotations contained in the collection. The collection is represented as a [named graph](http://www.w3.org/TR/json-ld/#named-graphs).
+
+Response: `200 OK` and collection and annotations in JSON-LD.
+
+On error: TODO
+
+Example:
+
+```
+curl -i http://example.org/annotations/
+```
+
+```
+HTTP/1.0 200 OK
+Content-Type: application/ld+json
+
+{
+  "@context": ...
+  "@id": "/annotations/",
+  "generatedAt": "2012-04-09",
+  "@graph":
+  [
+    {
+      "@id": "/annotations/123",
+      ...
+    },
+    {
+      "@id": "/annotations/789",
+      ...
+    },
+  ]
+}
+```
 
 ## POST collection
 
