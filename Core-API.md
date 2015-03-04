@@ -146,10 +146,14 @@ Content-Type: application/ld+json
   [
     {
       "@id": "/annotations/123",
+      "target": "/documents/456.txt#char=42,48"
+      "body": "Person",
       ...
     },
     {
       "@id": "/annotations/789",
+      "target": "/documents/456.txt#char=56,64"
+      "body": "Organization",
       ...
     },
   ]
